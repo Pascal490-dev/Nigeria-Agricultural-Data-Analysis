@@ -1,0 +1,14 @@
+# Virtual environments
+venv/
+.venv/
+agri_capstone_env/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Jupyter Notebook temporary files
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
