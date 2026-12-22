@@ -62,3 +62,33 @@ def calculate_metrics(df):
     }
 
     return metrics
+
+# Function 4: Flag suspicious rows
+def flag_suspicious_rows(df):
+    suspicious_rows = []
+
+    for index, row in df.iterrows():
+        reasons = []
+
+        if row['area_harvested_ha'] < 0:
+            reasons.append("Negative harvested area")
+
+        if row['production_tonnes'] < 0:
+            reasons.append("Negative production")
+
+        if row['yield_tonnes_per_ha'] < 0:
+            reasons.append("Negative yield")
+
+        if row['estimated_farmgate_price_ngn_per_tonne'] < 0:
+            reasons.append("Negative farmgate price")
+
+        if row['area_harvested_ha'] == 0 and row['production_tonnes'] > 0:
+            reasons.append("Production recorded with zero harvested area")
+
+        if reasons:
+            suspicious_rows.append({
+                "row_index": index,
+                "reasons": ", ".join(reasons)
+            })
+
+    return pd.DataFrame(suspicious_rows)
