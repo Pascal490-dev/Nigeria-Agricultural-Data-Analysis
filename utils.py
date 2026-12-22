@@ -91,4 +91,7 @@ def flag_suspicious_rows(df):
                 "reasons": ", ".join(reasons)
             })
 
-    return pd.DataFrame(suspicious_rows)
+    return pd.DataFrame(
+    suspicious_rows,
+    columns=["row_index", "reasons"]
+)
